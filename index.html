@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PortalTab - Ender Pearl Portal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23201035'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%2316856a'/%3E%3Crect x='5' y='5' width='3' height='3' fill='%2358e0b8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Nether-portal edges (shown only while a neighbour window is connected) -->
+  <div id="portal-left" class="portal left"></div>
+  <div id="portal-right" class="portal right"></div>
+
+  <!-- HUD -->
+  <aside id="hud" class="mc-tooltip" aria-live="polite">
+    <h1>PortalTab</h1>
+    <ul>
+      <li><span class="k">Window</span><span id="hud-id" class="v">--------</span></li>
+      <li><span class="k">Peers</span><span id="hud-peers" class="v warn">SEARCHING</span></li>
+      <li><span class="k">Left</span><span id="hud-left" class="v">SOLID WALL</span></li>
+      <li><span class="k">Right</span><span id="hud-right" class="v">SOLID WALL</span></li>
+      <li><span class="k">Ball</span><span id="hud-ball" class="v">NONE</span></li>
+    </ul>
+  </aside>
+
+  <div id="hint" class="mc-tooltip"></div>
+
+  <!-- Help -->
+  <section id="help" class="mc-window hidden" role="dialog" aria-label="How to play">
+    <h2>How to play</h2>
+    <ol>
+      <li>Open this same page in a second browser window.</li>
+      <li>Put the two windows side by side, edge to edge.</li>
+      <li>The touching edges turn into Nether portals.</li>
+      <li>Grab the ender pearl, drag and let go to flick it.</li>
+      <li>Shut a window: its portal turns back to wall in under 2 s.</li>
+    </ol>
+    <p class="keys">Keys: R spawn ball, G gravity, H help</p>
+    <button id="btn-close-help" class="mc-btn">Done</button>
+  </section>
+
+  <!-- Hotbar -->
+  <nav id="hotbar" aria-label="Controls">
+    <button id="btn-spawn" class="slot" title="Reset / Spawn Ball (R)">
+      <i class="ico ico-pearl"></i><b>1</b><span>Spawn</span>
+    </button>
+    <button id="btn-gravity" class="slot" title="Toggle gravity (G)" aria-pressed="false">
+      <i class="ico ico-grav"></i><b>2</b><span id="grav-label">Grav off</span>
+    </button>
+    <button id="btn-help" class="slot" title="Help (H)">
+      <i class="ico ico-help"></i><b>3</b><span>Help</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
