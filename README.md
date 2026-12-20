@@ -6,7 +6,7 @@ Minecraft-style blocks, pure **HTML + CSS + JavaScript** (no libraries, no physi
 ## Live Demo
 
 [View Live Website](https://portaltab-alpha.vercel.app)
-Files: `index.html`, `style.css`, `script.js`
+
 
 ## Run it
 
