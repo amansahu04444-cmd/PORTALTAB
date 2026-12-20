@@ -3,6 +3,9 @@
 An ender pearl that travels between two browser windows through Nether portals.
 Minecraft-style blocks, pure **HTML + CSS + JavaScript** (no libraries, no physics engine, no framework).
 
+## Live Demo
+
+[View Live Website](https://portaltab-alpha.vercel.app)
 Files: `index.html`, `style.css`, `script.js`
 
 ## Run it
